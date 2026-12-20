@@ -113,6 +113,7 @@ window.__D = module.exports;
 <script>${safe(rd('public/js/qr.js'))}</script>
 <script>${safe(rd('public/js/hanhchinh.js'))}</script>
 <script>${safe(rd('public/js/ketnoi.js'))}</script>
+<script>${safe(rd('public/js/home.js'))}</script>
 <script>
 /* Xuất file trong bản xem thử: dùng quyền "downloads" của trang Claude nếu có. */
 (function(){ var dl = null;

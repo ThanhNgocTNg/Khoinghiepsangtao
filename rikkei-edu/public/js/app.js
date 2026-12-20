@@ -4,7 +4,7 @@
 var LOGO='https://rikkei.edu.vn/wp-content/uploads/2025/09/Logo.png', LOGO_OK=null;
 var S=null, ME=null, META={};
 var UI={month:'2026-11', q:'', prog:'', st:'', debt:true, block:'kd', polId:null, pq:'users'};
-function can(k){ if(!ME||!S) return false; var p=userPerms(S,ME); return String(k).split('|').some(function(x){return p[x];}); }
+function can(k){ if(!ME||!S) return false; var p=userPerms(S,ME); return String(k).split('|').some(function(x){ if(x==='*') return true; if(x==='@emp') return !!ME.empId; return p[x];}); }
 function TODAY(){ return (S&&S.settings.today) || new Date().toISOString().slice(0,10); }
 function neg(n){ return n?'−'+fmt(n):'0'; }
 function fmt(n){ return (Math.round(n||0)).toLocaleString('vi-VN'); }
@@ -49,8 +49,8 @@ function pageHead(crumb,title,sub,actions){ return '<div class="head"><div><div 
 function roleNames(u){ return (u.roles||[]).map(function(r){return S.roles[r]?S.roles[r].name:r;}).join(', '); }
 
 /* ---- điều hướng ---- */
-var NAV=[['Học vụ',[['','Tổng quan','home','dash.view'],['hocvien','Học viên & công nợ','users','hv.view'],['theodoi','Theo dõi học viên','history','hv.view'],['chuongtrinh','Chương trình & lớp','book','hv.view|ct.edit'],['ketnoi','Kết nối dữ liệu học viên','link','hv.import|sys.settings'],['hoahong','Hoa hồng tư vấn','percent','hh.view']]],
- ['Nhân sự & lương',[['nhansu','Hồ sơ nhân sự','idcard','ns.view'],['phanhang','Phân hạng tháng','layers','ph.view'],['bangluong','Bảng lương','table','bl.view'],['thuong','Thưởng P3 & phạt','gift','p3.view'],['cochel','Cơ chế lương 3P','sliders','cc.view']]],
+var NAV=[['',[['','Trang chủ','home','*']]],['Học vụ',[['hocvien','Học viên & công nợ','users','hv.view'],['theodoi','Theo dõi học viên','history','hv.view'],['chuongtrinh','Chương trình & lớp','book','hv.view|ct.edit'],['ketnoi','Kết nối dữ liệu học viên','link','hv.import|sys.settings'],['hoahong','Hoa hồng tư vấn','percent','hh.view']]],
+ ['Nhân sự & lương',[['luongtoi','Phiếu lương của tôi','cash','@emp'],['nhansu','Hồ sơ nhân sự','idcard','ns.view'],['phanhang','Phân hạng tháng','layers','ph.view'],['bangluong','Bảng lương','table','bl.view'],['thuong','Thưởng P3 & phạt','gift','p3.view'],['cochel','Cơ chế lương 3P','sliders','cc.view']]],
  ['Tài chính – Kế toán',[['dashtc','Dashboard tài chính','trend','kt.report|kt.view'],['taichinh','Tổng quan tài chính','wallet','kt.view'],['quy','Quỹ tiền mặt','cash','kt.view'],['nganhang','Ngân hàng','wallet','kt.view'],['muaban','Mua bán & công nợ','percent','kt.view'],['tonghop','Tổng hợp & cuối kỳ','check','kt.view'],['misa','Nhập từ MISA','upload','kt.view'],['baocao','Sổ sách & báo cáo','book','kt.report'],['danhmuc','Danh mục kế toán','table','kt.view']]],
  ['Hành chính',[['yeucau','Yêu cầu của tôi','inbox','hc.request'],['hanhchinh','Tổng quan hành chính','box','hc.view'],['taisan','Tài sản & CCDC','qr','hc.view'],['kho','Văn phòng phẩm & kho','inbox','hc.view'],['phong','Phòng học & sự cố','door','hc.view'],['hopdong','Hợp đồng dịch vụ','doc','hc.view'],['muasam','Mua sắm','cart','hc.view|hc.request'],['bchc','Báo cáo hành chính','table','hc.view']]],
  ['Hệ thống',[['phanquyen','Tài khoản & phân quyền','shield','sys.users'],['nhatky','Nhật ký hoạt động','history','sys.audit'],['caidat','Cài đặt & dữ liệu','settings','sys.settings|sys.data']]]];
@@ -75,7 +75,7 @@ function renderShell(r){
   var pend=pending();
   var side='<aside class="side"><div class="lg"><img src="'+LOGO+'" alt="Rikkei Education" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><span class="fb"><i>R</i>Rikkei Education</span></div><nav class="navs" aria-label="Điều hướng chính">';
   NAV.forEach(function(g){ var items=g[1].filter(function(i){return can(i[3]);}); if(!items.length) return;
-    side+='<div><div class="sec">'+g[0]+'</div>'+items.map(function(i){ var c=''; if(i[0]==='thuong'&&can('p3.approve')){ var n=S.bonuses.filter(function(b){return b.status!=='Đã duyệt';}).length; if(n) c='<span class="cnt">'+n+'</span>'; } return '<a href="#/'+i[0]+'" class="'+(i[0]===r?'on':'')+'" title="'+i[1]+'">'+ic(i[2])+'<span>'+i[1]+'</span>'+c+'</a>';}).join('')+'</div>'; });
+    side+='<div>'+(g[0]?'<div class="sec">'+g[0]+'</div>':'')+items.map(function(i){ var c=''; if(i[0]==='thuong'&&can('p3.approve')){ var n=S.bonuses.filter(function(b){return b.status!=='Đã duyệt';}).length; if(n) c='<span class="cnt">'+n+'</span>'; } return '<a href="#/'+i[0]+'" class="'+(i[0]===r?'on':'')+'" title="'+i[1]+'">'+ic(i[2])+'<span>'+i[1]+'</span>'+c+'</a>';}).join('')+'</div>'; });
   side+='</nav><div class="foot"><b>Phiên bản '+esc(META.version||'')+'</b><br>'+esc(META.stage||'')+'</div></aside>';
   var top='<header class="top"><button class="iconbtn menu" data-act="nav" aria-label="Mở menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>'+(can('hv.view')?'<div class="search">'+ic('search')+'<input id="gsearch" placeholder="Tìm học viên theo tên, mã, SĐT…" aria-label="Tìm học viên"><kbd>Enter</kbd></div>':'')+'<div class="sp"></div>'+
     '<select data-ui="month" aria-label="Kỳ dữ liệu" style="height:42px;border-radius:12px;border-color:var(--line)">'+monthOpts(UI.month)+'</select>'+
@@ -90,23 +90,7 @@ function renderShell(r){
 var P={};
 function deny(){ return '<div class="card" style="align-items:center;text-align:center;padding:48px"><span class="kpi" style="border:0;box-shadow:none;padding:0"><span class="tile r" style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--bad-bg);color:var(--bad)">'+ic('lock')+'</span></span><h2>Bạn không có quyền xem trang này</h2><p class="mut" style="margin:0">Tài khoản '+esc(ME.name)+' ('+esc(roleNames(ME))+') chưa được cấp quyền. Liên hệ Quản trị viên nếu cần.</p></div>'; }
 
-/* ---------- Tổng quan ---------- */
-P['']=function(){
-  var m=UI.month, today=TODAY(), sign=0, cnt=0, cash=0, od=0, odn=0, debt=0, rows=[];
-  S.enrollments.forEach(function(en){ var st=enrollmentState(S,en,today); if(en.created.slice(0,7)===m){sign+=en.payable;cnt++;} debt+=st.debt; if(st.overdueAmt>0){od+=st.overdueAmt;odn++;rows.push([en,st]);} });
-  var byM={}; S.receipts.forEach(function(r){ var k=r.date.slice(0,7); byM[k]=(byM[k]||0)+(r.kind==='hoan'?-r.amount:r.amount); }); cash=byM[m]||0;
-  var ms=[], x=m; for(var i=0;i<6;i++){ ms.unshift(x); x=prevMonth(x);} var mx=Math.max.apply(null,ms.map(function(k){return byM[k]||0;}).concat([1]));
-  rows.sort(function(a,b){return b[1].overdueDays-a[1].overdueDays;});
-  var pr=can('bl.view')?payroll(S,m):null, pend=pending();
-  var chart='<div style="display:flex;align-items:flex-end;gap:14px;height:220px;padding-top:12px">'+ms.map(function(k){var v=byM[k]||0, h=Math.max(4,Math.round(v/mx*170));return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:flex-end;height:100%"><span class="small" style="font-weight:600">'+mil(v)+'</span><div style="width:100%;max-width:56px;height:'+h+'px;border-radius:8px 8px 4px 4px;background:'+(k===m?'var(--brand)':'var(--brand-100)')+'"></div><span class="small mut">T'+(+k.slice(5))+'</span></div>';}).join('')+'</div>';
-  return pageHead('Học vụ','Tổng quan điều hành','Chào '+esc(ME.name)+' · dữ liệu '+mlabel(m).toLowerCase()+' · hôm nay '+today)+
-  '<div class="kpis">'+kpi('Doanh số ghi danh',mil(sign)+' <small>triệu ₫</small>','trend','',cnt+' ghi danh mới trong kỳ')+kpi('Thực thu (trừ hoàn)',mil(cash)+' <small>triệu ₫</small>','cash','g','Phiếu thu trong kỳ')+kpi('Công nợ quá hạn','<span class="red">'+mil(od)+'</span> <small>triệu ₫</small>','alert','r',odn+' ghi danh quá hạn')+kpi('Còn phải thu',mil(debt)+' <small>triệu ₫</small>','wallet','b','Toàn bộ công nợ học phí')+(can('bl.view')?kpi('Quỹ lương kỳ',mil(pr.tot.gross)+' <small>triệu ₫</small>','table','y','Tổng thu nhập theo 3P'):'')+'</div>'+
-  '<div class="grid2"><div class="card"><div class="ch"><h2>Thực thu 6 tháng gần nhất</h2><span class="small mut">triệu ₫</span></div>'+chart+'</div>'+
-  '<div class="card"><div class="ch"><h2>Việc chờ bạn xử lý</h2><span class="tag br plain">'+pend.length+'</span></div>'+(pend.length?'<div style="display:flex;flex-direction:column;gap:8px">'+pend.map(function(p){return '<a href="'+p[2]+'" class="note i" style="color:var(--ink);background:var(--surface);border-color:var(--line)">'+ic(p[0])+'<div style="flex:1">'+p[1]+'</div>'+ic('arrow')+'</a>';}).join('')+'</div>':'<div class="empty">Không có việc nào đang chờ.</div>')+'</div></div>'+
-  '<div class="card flush"><div class="ch"><h2>Học viên quá hạn lâu nhất</h2>'+(can('hv.view')?'<a href="#/hocvien">Xem tất cả →</a>':'')+'</div><div class="tw"><table><thead><tr><th>Học viên</th><th>Lớp</th><th class="r">Quá hạn (₫)</th><th class="r">Số ngày</th><th>Tư vấn viên</th></tr></thead><tbody>'+
-  (rows.slice(0,6).map(function(x){var en=x[0],st=x[1],s=byId(S.students,en.studentId);return '<tr><td>'+who(s.name,s.code,can('hv.view')?'#/hv/'+s.id:'')+'</td><td>'+esc(cls(en.classId).code)+'</td><td class="r">'+fmt(st.overdueAmt)+'</td><td class="r"><span class="tag e plain">'+st.overdueDays+' ngày</span></td><td>'+en.consultants.map(function(c){return esc(emp(c.empId).name);}).join(', ')+'</td></tr>';}).join('')||'<tr><td colspan="5" class="empty">Không có học viên quá hạn.</td></tr>')+'</tbody></table></div></div>';
-};
-
+/* Trang chủ theo vai trò: public/js/home.js */
 /* ---------- Hệ đào tạo (danh mục cấu hình) ---------- */
 function heSelect(){ var L=heList(S); if(L.length<2 && !UI.he) return ''; return '<select data-ui="he" aria-label="Hệ đào tạo"><option value="">'+(L.length===2?'Cả hai hệ':'Mọi hệ')+'</option>'+heList(S,true).filter(function(h){return h.active!==false||UI.he===h.id;}).map(function(h){return '<option value="'+h.id+'"'+(UI.he===h.id?' selected':'')+'>'+esc(h.name)+'</option>';}).join('')+'</select>'; }
 function heTag(p){ var L=heList(S); if(!p||L.length<2) return ''; var i=heList(S,true).findIndex(function(h){return h.id===programHe(p);}); return i===0?'<span class="tag br plain" style="padding:1px 7px">'+esc(heOf(S,programHe(p)).short)+'</span> ':(i>1?'<span class="tag plain" style="padding:1px 7px">'+esc(heOf(S,programHe(p)).short)+'</span> ':''); }
@@ -375,7 +359,7 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); if(e.key==='Enter' && e.target.id==='gsearch'){ UI.q=e.target.value; UI.debt=false; UI.st=''; if(location.hash!=='#/hocvien') location.hash='#/hocvien'; else render(); } });
 document.addEventListener('submit',function(e){ var f=e.target; e.preventDefault();
   if(f.hasAttribute('data-login')){ var btn=f.querySelector('button'); btn.disabled=true;
-    http('POST','/api/login',{email:f.email.value,password:f.password.value}).then(loadState).then(function(){ var fa=firstAllowed(); location.hash='#/'+(can('dash.view')?'':(fa||'')); render(); if(ME&&ME.mustChangePassword) A.pwForm({}, {preventDefault:function(){}}); })
+    http('POST','/api/login',{email:f.email.value,password:f.password.value}).then(loadState).then(function(){ location.hash='#/'; render(); if(ME&&ME.mustChangePassword) A.pwForm({}, {preventDefault:function(){}}); })
       .catch(function(err){ toast(err.message,true); btn.disabled=false; }); return; }
   if(!f.dataset.form) return;
   var o={}; new FormData(f).forEach(function(v,k){o[k]=v;}); f.querySelectorAll('input[type=checkbox][name]').forEach(function(c){o[c.name]=c.checked;});
@@ -396,7 +380,6 @@ function render(){
   if(!ME||!S){ root.innerHTML=renderLogin(); return; }
   var parts=(location.hash.replace(/^#\/?/,'')||'').split('/'), r=parts[0]||'';
   if(!P[r]) r='';
-  if(r==='' && !can('dash.view')){ var fa=firstAllowed(); if(fa){ location.hash='#/'+fa; return; } }
   var changed=render._r!==location.hash; render._r=location.hash;
   root.innerHTML=renderShell(r==='hv'?'hocvien':r);
   if(changed) document.getElementById('main').classList.add('enter');

@@ -7,6 +7,23 @@ function publicUser(u) {
   return { id: u.id, name: u.name, email: u.email, roles: u.roles, empId: u.empId || '', blockScope: u.blockScope || '', active: !!u.active, mustChangePassword: !!u.mustChangePassword };
 }
 
+function myPay(S, me) {
+  const e = me.empId && S.employees.find((x) => x.id === me.empId);
+  if (!e) return [];
+  const out = [];
+  let m = (S.settings.today || new Date().toISOString().slice(0, 10)).slice(0, 7);
+  for (let i = 0; i < 6; i++, m = D.prevMonth(m)) {
+    const pr = D.payroll(S, m);
+    const r = pr.rows.find((x) => x.emp.id === e.id);
+    if (!pr.policy || !r) continue;
+    const com = D.commissions(S).filter((c) => c.month === m && c.empId === e.id).reduce((a, c) => a + c.amount, 0);
+    const pen = S.penalties.filter((x) => x.month === m && x.empId === e.id).map((x) => x.reason).join('; ');
+    out.push({ month: m, rank: r.rank, p1: r.p1, p2: r.p2, p3: r.p3, pen: r.pen, penNote: pen, gross: r.gross, bh: r.bh, tax: r.tax, net: r.net, note: r.note,
+      dependents: e.dependents || 0, rankingLocked: pr.rankingLocked, comApproved: pr.comApproved, com: e.block === 'kd' ? com : 0, final: pr.rankingLocked && (e.block !== 'kd' || pr.comApproved) });
+  }
+  return out;
+}
+
 function viewFor(S, me) {
   const p = D.userPerms(S, me);
   const out = JSON.parse(JSON.stringify(S));
@@ -38,6 +55,9 @@ function viewFor(S, me) {
     out.integrations.sources.forEach((x) => { ['token', 'appSecret'].forEach((k) => { if (x.cfg && k in x.cfg) { x.cfg['has_' + k] = !!x.cfg[k]; delete x.cfg[k]; } }); });
     if (!p['hv.import'] && !p['sys.settings']) delete out.integrations;
   }
+  // Phiếu lương của tôi: mỗi nhân viên chỉ nhận dòng lương của chính mình (6 tháng gần nhất), tính ở máy chủ
+  // vì người không có quyền nhân sự không được nhận phân hạng / cơ chế / thưởng của người khác.
+  out.myPay = myPay(S, me);
   if (!p['sys.audit']) out.audit = [];
   return out;
 }

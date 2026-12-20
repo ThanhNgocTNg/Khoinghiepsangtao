@@ -251,3 +251,14 @@ test('trưởng phòng HCNS: không nhận dữ liệu học viên / kế toán 
   assert.strictEqual((await call(td, 'rankSet', { month: '2026-12', empId: 'e8', field: 'kpi', value: 95 })).status, 200, 'trợ giảng thuộc phạm vi Đào tạo');
   assert.strictEqual((await call(td, 'rankSet', { month: '2026-12', empId: 'e1', field: 'kpi', value: 95 })).status, 403);
 });
+
+test('phiếu lương của tôi: nhân viên chỉ nhận dòng lương của chính mình', async () => {
+  const ck = await login('mai.tt@rikkei.edu.vn');
+  const { state } = await (await fetch(base + '/api/state', { headers: { Cookie: ck } })).json();
+  assert.ok(state.myPay.length > 0);
+  assert.ok(state.myPay.every((x) => typeof x.net === 'number' && !('emp' in x)));
+  assert.strictEqual(state.policies.length, 0); // vẫn không thấy cơ chế lương của công ty
+  const admin = await login('admin@rikkei.edu.vn');
+  const s = await (await fetch(base + '/api/state', { headers: { Cookie: admin } })).json();
+  assert.deepStrictEqual(s.state.myPay, []); // tài khoản không gắn hồ sơ nhân sự
+});
