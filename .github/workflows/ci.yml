@@ -1,0 +1,21 @@
+name: CI Rikkei Edu
+on:
+  push:
+    paths: ['rikkei-edu/**', '.github/workflows/ci.yml']
+  pull_request:
+    paths: ['rikkei-edu/**', '.github/workflows/ci.yml']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rikkei-edu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Kiểm tra tài liệu tiến độ
+        run: node scripts/check-progress.js
+      - name: Test
+        run: npm test
