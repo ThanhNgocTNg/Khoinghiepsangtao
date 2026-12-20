@@ -26,4 +26,4 @@ Tóm tắt các cuộc trao đổi giữa Ngọc và Claude (dự án "Khởi ng
 | Kế hoạch kinh doanh phần mềm quản lý đào tạo | https://claude.ai/artifact/WZGw873gahyD6VdUL1x3Wj |
 | PRD Rikkei Edu | https://claude.ai/artifact/53gECrpRTTftC6h4h59VRJ |
 | Thiết kế AI phát hiện té ngã | https://claude.ai/artifact/CnbJ84L1zrcswVEmg23pBE |
-| Bản xem thử Rikkei Edu (chạy trên trình duyệt) | https://claude.ai/artifact/6bZs3uvnX4TGWv5cHuF9h1 |
+| Bản xem thử Rikkei Edu (chạy trên trình duyệt) | https://claude.ai/artifact/8Es3qco65agUfftx5UpZ8m |

@@ -40,7 +40,7 @@ npm start          # mở http://localhost:3000, mật khẩu demo mọi tài kh
 npm test
 ```
 
-Bản xem thử chạy ngay trên trình duyệt (không cần cài): https://claude.ai/artifact/6bZs3uvnX4TGWv5cHuF9h1
+Bản xem thử chạy ngay trên trình duyệt (không cần cài): https://claude.ai/artifact/8Es3qco65agUfftx5UpZ8m
 
 ## Nguồn gốc code
 
