@@ -7,6 +7,12 @@ function publicUser(u) {
   return { id: u.id, name: u.name, email: u.email, roles: u.roles, empId: u.empId || '', blockScope: u.blockScope || '', active: !!u.active, mustChangePassword: !!u.mustChangePassword };
 }
 
+// Phiếu lương của tôi: chỉ những phiếu phòng HCNS đã gửi cho chính người này (bản chụp lúc gửi).
+function myPay(S, me) {
+  if (!me.empId) return [];
+  return (S.payslips || []).filter((x) => x.empId === me.empId).sort((a, b) => (a.month < b.month ? 1 : -1));
+}
+
 function viewFor(S, me) {
   const p = D.userPerms(S, me);
   const out = JSON.parse(JSON.stringify(S));
@@ -38,6 +44,9 @@ function viewFor(S, me) {
     out.integrations.sources.forEach((x) => { ['token', 'appSecret'].forEach((k) => { if (x.cfg && k in x.cfg) { x.cfg['has_' + k] = !!x.cfg[k]; delete x.cfg[k]; } }); });
     if (!p['hv.import'] && !p['sys.settings']) delete out.integrations;
   }
+  out.myPay = myPay(S, me);
+  if (!p['bl.view'] && !p['bl.send']) out.payslips = [];
+  if (!p['bl.view'] && !p['ns.time'] && !p['bl.send']) out.timesheets = {};
   if (!p['sys.audit']) out.audit = [];
   return out;
 }

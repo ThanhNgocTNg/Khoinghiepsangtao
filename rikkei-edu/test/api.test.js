@@ -251,3 +251,45 @@ test('trưởng phòng HCNS: không nhận dữ liệu học viên / kế toán 
   assert.strictEqual((await call(td, 'rankSet', { month: '2026-12', empId: 'e8', field: 'kpi', value: 95 })).status, 200, 'trợ giảng thuộc phạm vi Đào tạo');
   assert.strictEqual((await call(td, 'rankSet', { month: '2026-12', empId: 'e1', field: 'kpi', value: 95 })).status, 403);
 });
+
+test('phiếu lương của tôi: nhân viên chỉ nhận phiếu đã gửi của chính mình', async () => {
+  const ck = await login('mai.tt@rikkei.edu.vn');
+  const { state } = await (await fetch(base + '/api/state', { headers: { Cookie: ck } })).json();
+  assert.ok(state.myPay.length > 0 && state.myPay.every((x) => x.empId === 'e2'));
+  assert.deepStrictEqual(state.payslips, []); // không nhận phiếu của người khác
+  assert.deepStrictEqual(state.timesheets, {});
+  assert.strictEqual(state.policies.length, 0);
+  // không đánh dấu đã xem / gửi thắc mắc trên phiếu của người khác
+  assert.strictEqual((await call(ck, 'slipSeen', { id: 'ps_2026-10_e1' })).status, 404);
+  assert.strictEqual((await call(ck, 'slipSend', { month: '2026-10' })).status, 403);
+  const admin = await login('admin@rikkei.edu.vn');
+  const s = await (await fetch(base + '/api/state', { headers: { Cookie: admin } })).json();
+  assert.deepStrictEqual(s.state.myPay, []); // tài khoản không gắn hồ sơ nhân sự
+});
+
+test('HCNS nhập bảng công, gửi phiếu đồng loạt; nhân viên xem và hỏi lại', async () => {
+  const hr = await login('ha.dt@rikkei.edu.vn');
+  // chưa chốt phân hạng thì không gửi được
+  assert.strictEqual((await call(hr, 'slipSend', { month: '2026-11' })).status, 400);
+  // số ngày công sai bị chặn
+  assert.strictEqual((await call(hr, 'tsSave', { month: '2026-11', std: 21, w_e9: 40 })).status, 400);
+  const S0 = (await (await fetch(base + '/api/state', { headers: { Cookie: hr } })).json()).state;
+  const f = { month: '2026-11', std: 21 };
+  Object.keys(S0.timesheets['2026-11'].rows).forEach((id) => { const r = S0.timesheets['2026-11'].rows[id]; f['w_' + id] = r.work; f['l_' + id] = r.leave; f['u_' + id] = r.unpaid; f['t_' + id] = r.late; });
+  f.w_e9 = 10.5; f.u_e9 = 10.5;
+  assert.strictEqual((await call(hr, 'tsSave', f)).status, 200);
+  assert.strictEqual((await call(hr, 'rankLock', { month: '2026-11', lock: true })).status, 200);
+  const r = await (await call(hr, 'slipSend', { month: '2026-11' })).json();
+  const sl = r.state.payslips.filter((x) => x.month === '2026-11');
+  assert.strictEqual(sl.length, r.state.employees.length);
+  const e9 = sl.find((x) => x.empId === 'e9').data;
+  assert.strictEqual(e9.p1, Math.round(e9.p1full * 10.5 / 21)); // P1 theo ngày công
+  // gửi đồng loạt lần 2 không có gì thay đổi
+  assert.match((await (await call(hr, 'slipSend', { month: '2026-11' })).json()).msg, /không có thay đổi/);
+  const nv = await login('mai.tt@rikkei.edu.vn');
+  assert.strictEqual((await call(nv, 'slipSeen', { id: 'ps_2026-11_e2' })).status, 200);
+  const q = await (await call(nv, 'slipQuery', { id: 'ps_2026-11_e2', text: 'Em hỏi về ngày phép' })).json();
+  const mine = q.state.myPay.find((x) => x.month === '2026-11');
+  assert.ok(mine.seenAt && mine.thread.length === 1);
+  assert.strictEqual((await call(hr, 'slipReply', { id: 'ps_2026-11_e2', text: 'Đã kiểm tra, đúng rồi em.' })).status, 200);
+});

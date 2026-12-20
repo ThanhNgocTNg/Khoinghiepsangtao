@@ -194,6 +194,57 @@ A.rankLock = (c, f) => {
   c.audit((f.lock ? 'Chốt' : 'Mở lại') + ' phân hạng ' + m);
   return { msg: f.lock ? 'Đã chốt phân hạng ' + m : 'Đã mở lại' };
 };
+/* ---------- Bảng công & gửi phiếu lương ---------- */
+const days = (v) => { const n = Math.round(Number(v || 0) * 2) / 2; return Number.isFinite(n) && n >= 0 && n <= 31 ? n : NaN; };
+A.tsSave = (c, f) => {
+  c.need('ns.time');
+  const S = c.S, m = f.month; if (!MONTH.test(m)) throw bad('Kỳ không hợp lệ.');
+  const std = days(f.std); if (!(std >= 1)) throw bad('Công chuẩn phải từ 1 đến 31 ngày.');
+  const rows = {}, errs = [];
+  S.employees.forEach((e) => {
+    if (f['w_' + e.id] === undefined || f['w_' + e.id] === '') return;
+    const r = { work: days(f['w_' + e.id]), leave: days(f['l_' + e.id]), unpaid: days(f['u_' + e.id]), late: Math.max(0, int(f['t_' + e.id]) || 0) };
+    if ([r.work, r.leave, r.unpaid].some(Number.isNaN) || r.work + r.leave + r.unpaid > 31) errs.push(e.name); else rows[e.id] = r;
+  });
+  if (errs.length) throw bad('Số ngày công không hợp lệ: ' + errs.join(', '));
+  if (!Object.keys(rows).length) throw bad('Chưa nhập ngày công cho ai.');
+  S.timesheets[m] = { std, rows, by: c.me.name, at: new Date().toISOString() };
+  c.audit('Lưu bảng công ' + m + ' (' + Object.keys(rows).length + ' người)');
+  return { msg: 'Đã lưu bảng công ' + m };
+};
+A.slipSend = (c, f) => {
+  c.need('bl.send');
+  const S = c.S, m = f.month; if (!MONTH.test(m)) throw bad('Kỳ không hợp lệ.');
+  if (!(S.rankings[m] && S.rankings[m].locked)) throw bad('Phân hạng ' + m + ' chưa chốt: chốt phân hạng trước khi gửi phiếu lương.');
+  if (!S.timesheets[m]) throw bad('Chưa có bảng công ' + m + '.');
+  const pr = D.payroll(S, m); if (!pr.policy) throw bad('Chưa có cơ chế lương hiệu lực cho kỳ ' + m + '.');
+  const only = Array.isArray(f.empIds) && f.empIds.length ? new Set(f.empIds) : null;
+  const rows = pr.rows.filter((r) => (!only || only.has(r.emp.id)) && !(r.emp.leftDate && r.emp.leftDate < m + '-01'));
+  const noTs = rows.filter((r) => !r.ts); if (noTs.length) throw bad('Chưa có ngày công của: ' + noTs.map((r) => r.emp.name).join(', '));
+  const at = new Date().toISOString(); let n = 0, re = 0;
+  rows.forEach((r) => {
+    const data = D.slipSnapshot(S, m, r), id = 'ps_' + m + '_' + r.emp.id, old = byId(S.payslips, id);
+    if (old && !only && !D.slipChanged(old.data, data)) return; // gửi đồng loạt: bỏ qua phiếu đã gửi mà không đổi
+    if (old) { old.data = data; old.ver += 1; old.sentAt = at; old.sentBy = c.me.name; old.seenAt = null; re++; }
+    else { S.payslips.push({ id, month: m, empId: r.emp.id, ver: 1, sentAt: at, sentBy: c.me.name, data, seenAt: null, thread: [] }); n++; }
+  });
+  if (!n && !re) return { msg: 'Mọi phiếu tháng ' + m + ' đã gửi và không có thay đổi.' };
+  c.audit('Gửi phiếu công & lương ' + m + ': ' + n + ' phiếu mới' + (re ? ', ' + re + ' phiếu gửi lại' : ''));
+  return { msg: 'Đã gửi ' + (n + re) + ' phiếu lương tháng ' + m + (pr.comApproved ? '' : ' (lưu ý: hoa hồng tháng này chưa duyệt, P2 khối Kinh doanh = 0)') };
+};
+function ownSlip(c, id) { const sl = byId(c.S.payslips, id); if (!sl || !c.me.empId || sl.empId !== c.me.empId) throw new HttpError(404, 'Không tìm thấy phiếu lương.'); return sl; }
+A.slipSeen = (c, f) => { const sl = ownSlip(c, f.id); if (!sl.seenAt) sl.seenAt = new Date().toISOString(); return {}; }; // chỉ chính chủ phiếu
+A.slipQuery = (c, f) => {
+  const sl = ownSlip(c, f.id), text = str(f.text, 1000); if (!text) throw bad('Nhập nội dung thắc mắc.');
+  sl.thread.push({ by: 'nv', name: c.me.name, text, at: new Date().toISOString() }); c.audit('Gửi thắc mắc phiếu lương ' + sl.month);
+  return { msg: 'Đã gửi thắc mắc cho phòng HCNS' };
+};
+A.slipReply = (c, f) => {
+  c.need('bl.send'); const sl = byId(c.S.payslips, f.id); if (!sl) throw bad('Không tìm thấy phiếu.');
+  const text = str(f.text, 1000); if (!text) throw bad('Nhập nội dung trả lời.');
+  sl.thread.push({ by: 'hr', name: c.me.name, text, at: new Date().toISOString() }); c.audit('Trả lời thắc mắc phiếu lương ' + sl.month + ' của ' + (sl.data.name || ''));
+  return { msg: 'Đã trả lời' };
+};
 A.bonusCreate = (c, f) => {
   c.need('p3.create');
   const name = str(f.name, 120); if (!name) throw bad('Nhập tên đợt.');

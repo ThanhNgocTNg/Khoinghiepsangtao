@@ -12,6 +12,7 @@ File này ghi lại những gì **Ngọc đã nói rõ** (yêu cầu, sở thíc
 | 2026-12-19 | Hướng 3 chính là dự án Ngọc đang làm: **Rikkei Edu Prototype**. |
 | 2026-12-19 | Báo té ngã: làm **AI trên camera trước** (AI học chuyển động), vòng đeo tay / đồng hồ để trong kế hoạch kinh doanh ở dạng "đang phát triển". Dùng camera IP thường (RTSP) + hộp xử lý tại nhà, không sửa firmware camera. Dùng **ML cổ điển trên bộ xương** (MediaPipe + RF/SVM/LSTM, dữ liệu khởi đầu UR Fall / Le2i). Hệ thống phải **liên tục bổ sung được tư thế ngã mới**. |
 | 2026-12-20 | Cảnh báo ngập: **gác lại**, chưa đủ khả thi thương mại. |
+| 2026-12-20 | Rikkei Edu chỉ là **một trong các phương án triển khai**. Ngọc muốn rà sản phẩm bằng cách đóng vai từng người dùng (giám đốc, kế toán, nhân sự, học viên…) – kết quả ở `docs/danh-gia-dong-vai-nguoi-dung.md`. |
 | 2026-12-20 | Repo chung của dự án là `ThanhNgocTNg/Khoinghiepsangtao`; đẩy mọi thứ lên đây để agent khác hiểu được. |
 
 ## 2. Yêu cầu sản phẩm Rikkei Edu
@@ -30,6 +31,12 @@ File này ghi lại những gì **Ngọc đã nói rõ** (yêu cầu, sở thíc
 - Rikkei Edu sẽ thành **sản phẩm bán cho các doanh nghiệp đào tạo khác**, nên danh mục (hệ đào tạo, chương trình) phải **cấu hình được theo từng công ty**, không viết cứng. Rikkei chỉ là bộ cấu hình mặc định. (2026-12-20)
 - Với Rikkei: chia **hệ dài hạn** (đại học liên kết PTIT x Rikkeisoft) và **hệ ngắn hạn** (khóa trên rikkei.edu.vn). (2026-12-19)
 - Multi-tenant thật (PostgreSQL, mỗi công ty dữ liệu riêng) là bước lớn tiếp theo, **chưa làm**.
+
+### Phạm vi người dùng
+- Rikkei Edu là **hệ thống quản trị cho khối BO** (back office). **Học viên không đăng nhập**, không làm cổng học viên. (2026-12-20)
+
+### Nhân sự – lương
+- HCNS **gửi phiếu công + phiếu lương** cho nhân viên vào cuối tháng, có **nút gửi đồng loạt**. (2026-12-20)
 
 ### Phân quyền
 - **Mỗi trưởng phòng chỉ thấy chức năng của phòng mình**; **kế toán trưởng thấy tất cả** (xem toàn bộ, quyền sửa giữ như cũ). (2026-12-20)
