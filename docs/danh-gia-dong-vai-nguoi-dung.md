@@ -23,7 +23,6 @@ Trước v0.11 chỉ ai có quyền `dash.view` (BGĐ, KTT, TP Tuyển sinh) m�
 | **Trưởng phòng HCNS** | Nhân sự theo khối, ai chưa có KPI, phân hạng đã chốt chưa, quỹ lương; tài sản, kho, hợp đồng | Đủ màn nhân sự + hành chính | Không có trang chủ | Góc "Nhân sự" + "Hành chính" |
 | **Chuyên viên hành chính** | Sự cố đang mở, vật tư dưới định mức, hợp đồng đến kỳ trả tiền / hết hạn | Đủ màn | Vào "Yêu cầu của tôi" thay vì tổng quan việc | Góc "Hành chính" |
 | **Mọi nhân viên** | Phiếu lương của tôi, tài sản tôi giữ, đề nghị của tôi | Chỉ "Yêu cầu của tôi" | **Không xem được phiếu lương của chính mình** | Trang **Phiếu lương của tôi** (6 tháng, tạm tính / đã chốt, in PDF), góc "Cá nhân" |
-| **Học viên** | Lịch đóng tiền, đã đóng, còn nợ, QR chuyển khoản, xin bảo lưu, lịch học | **Không có** | Chưa có cổng học viên | Chưa làm (đề xuất bên dưới) |
 
 ## Phát hiện khi dùng thử
 
@@ -34,7 +33,8 @@ Trước v0.11 chỉ ai có quyền `dash.view` (BGĐ, KTT, TP Tuyển sinh) m�
 
 ## Đề xuất tiếp (chưa làm, chờ Ngọc chọn)
 
-1. **Cổng học viên** (đăng nhập bằng SĐT + mã OTP hoặc link riêng): lịch đóng tiền, biên lai, QR VietQR, xin bảo lưu / chấm dứt có lưu vết. Đây là điểm bán hàng rõ khi chào cho đơn vị đào tạo khác (giảm việc gọi nhắc).
-2. **Chỉ tiêu tuyển sinh** theo tư vấn viên / tháng → dashboard thực hiện so kế hoạch cho BGĐ và TP Kinh doanh.
-3. Nhắc hoa hồng cũ chưa duyệt; kỳ mặc định theo ngày hiện tại.
-4. Tách quyền xem tiền khỏi xem học viên.
+> Ngọc chốt (2026-12-20): đây là hệ thống quản trị cho **khối BO**, học viên không đăng nhập → **không làm cổng học viên**.
+
+1. **Chỉ tiêu tuyển sinh** theo tư vấn viên / tháng → dashboard thực hiện so kế hoạch cho BGĐ và TP Kinh doanh.
+2. Nhắc hoa hồng cũ chưa duyệt; kỳ mặc định theo ngày hiện tại.
+3. Tách quyền xem tiền khỏi xem học viên.

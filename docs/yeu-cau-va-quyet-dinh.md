@@ -32,6 +32,9 @@ File này ghi lại những gì **Ngọc đã nói rõ** (yêu cầu, sở thíc
 - Với Rikkei: chia **hệ dài hạn** (đại học liên kết PTIT x Rikkeisoft) và **hệ ngắn hạn** (khóa trên rikkei.edu.vn). (2026-12-19)
 - Multi-tenant thật (PostgreSQL, mỗi công ty dữ liệu riêng) là bước lớn tiếp theo, **chưa làm**.
 
+### Phạm vi người dùng
+- Rikkei Edu là **hệ thống quản trị cho khối BO** (back office). **Học viên không đăng nhập**, không làm cổng học viên. (2026-12-20)
+
 ### Phân quyền
 - **Mỗi trưởng phòng chỉ thấy chức năng của phòng mình**; **kế toán trưởng thấy tất cả** (xem toàn bộ, quyền sửa giữ như cũ). (2026-12-20)
 

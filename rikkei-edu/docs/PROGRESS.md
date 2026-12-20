@@ -65,7 +65,7 @@ Lộ trình lấy theo tài liệu PRD (Mục 2). Mức độ: ✅ xong (mức p
 
 ## 4. Việc tiếp theo (ưu tiên từ trên xuống)
 
-0. Từ đợt đóng vai người dùng (v0.11): cổng học viên (xem lịch đóng tiền, đã đóng, QR chuyển khoản, xin bảo lưu); chỉ tiêu tuyển sinh theo tư vấn viên / tháng để so thực hiện; tách quyền xem tiền khỏi quyền xem học viên cho Trưởng phòng Đào tạo; cảnh báo hoa hồng các tháng cũ chưa duyệt (P2 đang = 0); BGĐ chỉ cần dashboard, không cần các màn nhập liệu kế toán. Chi tiết: `docs/danh-gia-dong-vai-nguoi-dung.md`.
+0. Từ đợt đóng vai người dùng (v0.11) – hệ thống chỉ dành cho khối BO, học viên không đăng nhập: chỉ tiêu tuyển sinh theo tư vấn viên / tháng để so thực hiện; tách quyền xem tiền khỏi quyền xem học viên cho Trưởng phòng Đào tạo; cảnh báo hoa hồng các tháng cũ chưa duyệt (P2 đang = 0); BGĐ chỉ cần dashboard, không cần các màn nhập liệu kế toán. Chi tiết: `docs/danh-gia-dong-vai-nguoi-dung.md`.
 1. Chốt các giả định ở Mục 3 với HCNS / Kế toán, cập nhật dữ liệu mẫu thành cấu hình thật.
 2. GĐ1: xác nhận học phí thật từng chương trình; import học viên từ Excel; nhắc nợ; điểm danh để cảnh báo sớm học viên có nguy cơ thôi học.
 3. GĐ2: chấm công (import file máy chấm công), phiếu lương gửi nhân viên, xếp loại A/B/C cuối năm, ngân sách quỹ lương theo khối.
