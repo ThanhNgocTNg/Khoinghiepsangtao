@@ -6,7 +6,7 @@
 Phiên bản hiện tại: **v0.10.0**
 Giai đoạn hiện tại: **Prototype · GĐ0–GĐ3 ở mức bản thử + phần lõi GĐ4 Kế toán (theo kiểu MISA)**, bắt đầu **sản phẩm hóa** để bán cho các đơn vị đào tạo khác (danh mục hệ tùy chỉnh, kết nối dữ liệu) – chưa dùng cho dữ liệu thật.
 Cập nhật lần cuối: 2026-12-20
-Bản xem thử mở bằng link (không cần cài): https://claude.ai/artifact/6bZs3uvnX4TGWv5cHuF9h1 (đóng gói bằng `npm run build-demo`).
+Bản xem thử mở bằng link (không cần cài): https://claude.ai/artifact/8Es3qco65agUfftx5UpZ8m (đóng gói bằng `npm run build-demo`).
 
 ## 1. Tổng quan giai đoạn
 

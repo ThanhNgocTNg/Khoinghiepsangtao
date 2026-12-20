@@ -28,7 +28,7 @@ Chủ dự án làm việc với Claude trên **nhiều máy**, nên mọi bối
 - Kế toán có 2 chế độ: lập chứng từ trực tiếp, hoặc **lấy sổ từ MISA** (Rikkei chọn: kế toán nhập liệu trên MISA, xuất Sổ nhật ký chung sang hệ thống). Ở chế độ MISA không được tự sinh chứng từ học phí / cuối kỳ cho các tháng đó (tránh ghi trùng) – xem `misaMode`.
 - Hành chính (GĐ3): mọi khoản tiền (mua sắm, hợp đồng, sửa chữa) sinh chứng từ **chưa ghi sổ** để kế toán duyệt; khấu hao / phân bổ CCDC / xuất kho là chứng từ hệ thống nguồn `hc` sinh ở cuối kỳ.
 - Sản phẩm hướng tới **nhiều đơn vị đào tạo**, không chỉ Rikkei: danh mục (hệ đào tạo `S.heSystems`, nguồn dữ liệu) là cấu hình, không viết cứng mã hệ (`'dh'`, `'nh'`) trong giao diện / logic – dùng `heList`, `heOf`. Gọi hệ thống ngoài (LMS, Lark) chỉ ở `server/connectors.js`; token / secret không bao giờ gửi xuống trình duyệt.
-- Bản xem thử: `npm run build-demo` → `dist/demo.html` (dùng chính code thật, máy chủ giả lập trong trình duyệt). Bản đang mở bằng link: https://claude.ai/artifact/6bZs3uvnX4TGWv5cHuF9h1 – sau khi đổi giao diện / nghiệp vụ, đóng gói lại và cập nhật bản này.
+- Bản xem thử: `npm run build-demo` → `dist/demo.html` (dùng chính code thật, máy chủ giả lập trong trình duyệt). Bản đang mở bằng link: https://claude.ai/artifact/8Es3qco65agUfftx5UpZ8m – sau khi đổi giao diện / nghiệp vụ, đóng gói lại và cập nhật bản này.
 - Không commit `data/*.json` (dữ liệu thật).
 
 ## Quy tắc cập nhật tiến độ (BẮT BUỘC mỗi lần đẩy code)
