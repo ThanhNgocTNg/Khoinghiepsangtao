@@ -35,6 +35,9 @@ File này ghi lại những gì **Ngọc đã nói rõ** (yêu cầu, sở thíc
 ### Phạm vi người dùng
 - Rikkei Edu là **hệ thống quản trị cho khối BO** (back office). **Học viên không đăng nhập**, không làm cổng học viên. (2026-12-20)
 
+### Nhân sự – lương
+- HCNS **gửi phiếu công + phiếu lương** cho nhân viên vào cuối tháng, có **nút gửi đồng loạt**. (2026-12-20)
+
 ### Phân quyền
 - **Mỗi trưởng phòng chỉ thấy chức năng của phòng mình**; **kế toán trưởng thấy tất cả** (xem toàn bộ, quyền sửa giữ như cũ). (2026-12-20)
 

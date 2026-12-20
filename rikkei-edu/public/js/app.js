@@ -50,7 +50,7 @@ function roleNames(u){ return (u.roles||[]).map(function(r){return S.roles[r]?S.
 
 /* ---- điều hướng ---- */
 var NAV=[['',[['','Trang chủ','home','*']]],['Học vụ',[['hocvien','Học viên & công nợ','users','hv.view'],['theodoi','Theo dõi học viên','history','hv.view'],['chuongtrinh','Chương trình & lớp','book','hv.view|ct.edit'],['ketnoi','Kết nối dữ liệu học viên','link','hv.import|sys.settings'],['hoahong','Hoa hồng tư vấn','percent','hh.view']]],
- ['Nhân sự & lương',[['luongtoi','Phiếu lương của tôi','cash','@emp'],['nhansu','Hồ sơ nhân sự','idcard','ns.view'],['phanhang','Phân hạng tháng','layers','ph.view'],['bangluong','Bảng lương','table','bl.view'],['thuong','Thưởng P3 & phạt','gift','p3.view'],['cochel','Cơ chế lương 3P','sliders','cc.view']]],
+ ['Nhân sự & lương',[['luongtoi','Phiếu công & lương của tôi','cash','@emp'],['nhansu','Hồ sơ nhân sự','idcard','ns.view'],['phieuluong','Bảng công & gửi phiếu lương','doc','ns.time|bl.send'],['phanhang','Phân hạng tháng','layers','ph.view'],['bangluong','Bảng lương','table','bl.view'],['thuong','Thưởng P3 & phạt','gift','p3.view'],['cochel','Cơ chế lương 3P','sliders','cc.view']]],
  ['Tài chính – Kế toán',[['dashtc','Dashboard tài chính','trend','kt.report|kt.view'],['taichinh','Tổng quan tài chính','wallet','kt.view'],['quy','Quỹ tiền mặt','cash','kt.view'],['nganhang','Ngân hàng','wallet','kt.view'],['muaban','Mua bán & công nợ','percent','kt.view'],['tonghop','Tổng hợp & cuối kỳ','check','kt.view'],['misa','Nhập từ MISA','upload','kt.view'],['baocao','Sổ sách & báo cáo','book','kt.report'],['danhmuc','Danh mục kế toán','table','kt.view']]],
  ['Hành chính',[['yeucau','Yêu cầu của tôi','inbox','hc.request'],['hanhchinh','Tổng quan hành chính','box','hc.view'],['taisan','Tài sản & CCDC','qr','hc.view'],['kho','Văn phòng phẩm & kho','inbox','hc.view'],['phong','Phòng học & sự cố','door','hc.view'],['hopdong','Hợp đồng dịch vụ','doc','hc.view'],['muasam','Mua sắm','cart','hc.view|hc.request'],['bchc','Báo cáo hành chính','table','hc.view']]],
  ['Hệ thống',[['phanquyen','Tài khoản & phân quyền','shield','sys.users'],['nhatky','Nhật ký hoạt động','history','sys.audit'],['caidat','Cài đặt & dữ liệu','settings','sys.settings|sys.data']]]];
@@ -67,6 +67,7 @@ function pending(){
     if(can('kt.close') && !isLocked(S,monthEnd(m)) && !sysVoucher(S,'close',m)) out.push(['check','Cuối kỳ '+mlabel(m).toLowerCase()+' chưa kết chuyển lãi lỗ','#/tonghop']);
   }
   if(typeof hcTodo==='function') out=out.concat(hcTodo());
+  if(typeof slipTodo==='function') out=out.concat(slipTodo());
   if(can('hv.status')){ var t=TODAY(), rs=S.enrollments.filter(function(en){ return en.status==='Bảo lưu' && en.reserve && en.reserve.until && daysBetween(t,en.reserve.until)<=14 && visibleEnrollment(S,ME,en); }).length;
     if(rs) out.push(['history',rs+' học viên bảo lưu sắp đến (hoặc đã quá) ngày hẹn quay lại','#/theodoi']); }
   return out;

@@ -1,4 +1,4 @@
-/* Trang chủ theo vai trò (v0.11) + Phiếu lương của tôi.
+/* Trang chủ theo vai trò (v0.11). Phiếu lương: public/js/phieuluong.js.
    Ai đăng nhập cũng vào #/ và thấy đúng phần việc của mình: Điều hành (BGĐ), Tuyển sinh (tư vấn viên, trưởng phòng KD),
    Đào tạo, Kế toán, Nhân sự, Hành chính, Cá nhân. Người có nhiều vai trò chuyển qua lại bằng thanh chọn ở đầu trang.
    Mỗi phần chỉ hiện khi có quyền tương ứng; số liệu vẫn là dữ liệu đã được máy chủ cắt theo quyền. */
@@ -183,7 +183,7 @@ function homeMe(m, today) {
   var myReq = H ? H.requests.filter(function (r) { return r.by === ME.id && r.status !== 'Đã xuất' && r.status !== 'Từ chối'; }).length : 0;
   var myBook = H ? H.bookings.filter(function (b) { return b.by === ME.id && b.date >= today; }).length : 0;
   var pay = (S.myPay || [])[0];
-  return '<div class="kpis">' + (pay ? kpi('Thực nhận ' + mlabel(pay.month).toLowerCase(), mil(pay.net) + ' <small>triệu ₫</small>', 'cash', '', (pay.final ? 'Đã chốt' : 'Tạm tính') + ' · <a href="#/luongtoi">xem phiếu lương</a>') : '') +
+  return '<div class="kpis">' + (pay ? kpi('Thực nhận ' + mlabel(pay.month).toLowerCase(), mil(pay.data.net) + ' <small>triệu ₫</small>', 'cash', '', (pay.seenAt ? 'Đã xem' : '<b>Phiếu mới</b>') + ' · <a href="#/luongtoi">xem phiếu công & lương</a>') : '') +
     kpi('Tài sản tôi đang giữ', mineA.length + '', 'qr', 'b', mineA.slice(0, 2).map(function (a) { return esc(a.name); }).join(', ') || 'Chưa được giao') +
     kpi('Đề nghị đang chờ', myReq + '', 'inbox', 'y', '<a href="#/yeucau">Yêu cầu của tôi</a>') + kpi('Lịch đặt phòng sắp tới', myBook + '', 'door', 'g', '<a href="#/yeucau">Đặt phòng họp</a>') + '</div>' +
     note('i', 'Cần văn phòng phẩm, mua thiết bị, báo hỏng hay đặt phòng họp: vào <a href="#/yeucau"><b>Yêu cầu của tôi</b></a>.', 'info');
@@ -198,26 +198,4 @@ P[''] = function () {
   return pageHead('Trang chủ', title, 'Chào ' + esc(ME.name) + ' (' + esc(roleNames(ME)) + ') · số liệu ' + mlabel(m).toLowerCase() + ' · hôm nay ' + today) +
     (seg ? '<div style="margin-bottom:16px">' + seg + '</div>' : '') +
     (pend.length ? pendingCard(pend) : '') + body;
-};
-
-/* ---------- Phiếu lương của tôi (mọi nhân viên có hồ sơ) ---------- */
-P.luongtoi = function (month) {
-  var L = S.myPay || [];
-  if (!L.length) return pageHead('Cá nhân', 'Phiếu lương của tôi') + '<div class="card"><div class="empty">Tài khoản chưa gắn hồ sơ nhân sự hoặc chưa có cơ chế lương hiệu lực. Liên hệ phòng HCNS.</div></div>';
-  var cur = L.find(function (x) { return x.month === (month || UI.payMonth); }) || L.find(function (x) { return x.month === UI.month; }) || L[0];
-  var seg = '<div class="seg">' + L.map(function (x) { return '<a href="#/luongtoi/' + x.month + '" class="' + (x === cur ? 'on' : '') + '">T' + (+x.month.slice(5)) + '/' + x.month.slice(0, 4) + '</a>'; }).join('') + '</div>';
-  var line = function (k, v, sub, b) { return '<tr' + (b ? ' class="tot"' : '') + '><td>' + k + (sub ? '<div class="small mut">' + sub + '</div>' : '') + '</td><td class="r">' + v + '</td></tr>'; };
-  var warn = [];
-  if (!cur.rankingLocked) warn.push('Phân hạng tháng này chưa chốt, hạng có thể còn thay đổi.');
-  if (cur.com && !cur.comApproved) warn.push('Hoa hồng tháng này chưa duyệt nên P2 đang tính 0 (tạm tính: ' + fmt(cur.com) + ' ₫).');
-  return pageHead('Cá nhân', 'Phiếu lương của tôi', 'Chỉ bạn thấy phiếu lương này. Thắc mắc gửi phòng HCNS trong kỳ.', '<button class="btn" onclick="window.print()">' + ic('download') + 'In / lưu PDF</button>') +
-    '<div style="margin-bottom:16px">' + seg + '</div>' +
-    (warn.length ? note('w', warn.map(esc).join('<br>'), 'alert') : note('g', 'Đã chốt: phân hạng đã chốt' + (cur.com ? ', hoa hồng đã duyệt' : '') + '.', 'check')) +
-    '<div class="grid2"><div class="card flush"><div class="ch"><h2>' + mlabel(cur.month) + '</h2><span class="tag plain">Hạng ' + esc(cur.rank) + '</span></div><div class="tw"><table><tbody>' +
-    line('P1 · Lương cứng', fmt(cur.p1), 'Theo hạng tháng') + line('P2 · Lương nhiệm vụ', fmt(cur.p2), esc(cur.note || '')) + line('P3 · Thành tích', fmt(cur.p3), 'Đợt thưởng đã duyệt') +
-    (cur.pen ? line('Phạt / khấu trừ', '<span class="red">' + neg(cur.pen) + '</span>', esc(cur.penNote || '')) : '') +
-    line('<b>Tổng thu nhập</b>', '<b>' + fmt(cur.gross) + '</b>', '', true) + line('Bảo hiểm (phần người lao động)', neg(cur.bh), S.settings.bhRate + '% trên P1') +
-    line('Thuế TNCN', neg(cur.tax), 'Giảm trừ bản thân + ' + (cur.dependents || 0) + ' người phụ thuộc') + line('<b>Thực nhận</b>', '<b>' + fmt(cur.net) + ' ₫</b>', '', true) + '</tbody></table></div></div>' +
-    '<div class="card"><div class="ch"><h2>6 tháng gần nhất</h2><span class="small mut">triệu ₫, thực nhận</span></div>' +
-    hbars(L.slice().reverse().map(function (x) { return { label: mlabel(x.month), sub: 'Hạng ' + esc(x.rank) + (x.rankingLocked ? '' : ' · tạm tính'), val: x.net }; })) + '</div></div>';
 };
