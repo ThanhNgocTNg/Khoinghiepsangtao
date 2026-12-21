@@ -18,6 +18,10 @@ Tóm tắt các cuộc trao đổi giữa Ngọc và Claude (dự án "Khởi ng
 9. Ngọc gác lại ý tưởng cảnh báo ngập.
 10. Tạo repo `Khoinghiepsangtao` để gom toàn bộ bối cảnh cho agent khác.
 
+## 2026-12-21
+
+11. **Tìm thêm hướng kiếm tiền.** Khảo sát 5 hướng mới; đề xuất ưu tiên phần mềm vận hành cho công ty phái cử lao động / du học Nhật (tận dụng code Rikkei Edu, hạn chót Ikusei Shūrō 1/4/2027). → [`y-tuong/05-...`](y-tuong/05-tim-them-huong-kiem-tien.md)
+
 ## Tài liệu gốc trên Claude (chỉ Ngọc mở được)
 
 | Tài liệu | Link |
