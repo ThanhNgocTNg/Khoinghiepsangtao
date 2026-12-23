@@ -13,6 +13,7 @@ Mục đích của repo: bất kỳ ai (người hay AI agent) mở repo này ra
 | **Rikkei Edu** – phần mềm vận hành + tài chính cho doanh nghiệp đào tạo | 🟢 **Hướng chính.** Prototype v0.10.0 chạy được, 34/34 test đạt | [`rikkei-edu/`](rikkei-edu/), [PRD](docs/rikkei-edu/PRD-quan-tri-noi-bo-rikkei-education.md), [kế hoạch kinh doanh](docs/y-tuong/02-ke-hoach-kinh-doanh-phan-mem-quan-ly-dao-tao.md) |
 | Dịch vụ tự động hóa cho doanh nghiệp nhỏ | 🟡 Làm song song để có dòng tiền, chỉ nhận khách ngành đào tạo | [kế hoạch kinh doanh](docs/y-tuong/02-ke-hoach-kinh-doanh-phan-mem-quan-ly-dao-tao.md) (mục "Hướng 2") |
 | Thiết bị / camera AI báo té ngã cho người già | 🟡 Đã có thiết kế kiến trúc, chưa code | [khảo sát](docs/y-tuong/03a-bao-te-nga-khao-sat-thi-truong.md), [thiết kế](docs/y-tuong/03b-thiet-ke-ai-phat-hien-te-nga.md) |
+| Camera đánh giá nguy cơ đột quỵ | 🟡 Đã khảo sát 2026-12-23: thế giới đã có (code:blue...), chờ Ngọc quyết có thu hẹp để làm không | [khảo sát](docs/y-tuong/06-camera-danh-gia-nguy-co-dot-quy-khao-sat.md) |
 | Cảnh báo ngập tầng hầm | ⏸️ **Gác lại** – Ngọc đánh giá chưa đủ khả thi thương mại | [khảo sát](docs/y-tuong/04-canh-bao-ngap-khao-sat-thi-truong.md) |
 | Nền tảng quản lý trung tâm gia sư / lớp học thêm | ⏸️ Không ưu tiên – thị trường đông, giá thấp | [kế hoạch kinh doanh](docs/y-tuong/02-ke-hoach-kinh-doanh-phan-mem-quan-ly-dao-tao.md) |
 
