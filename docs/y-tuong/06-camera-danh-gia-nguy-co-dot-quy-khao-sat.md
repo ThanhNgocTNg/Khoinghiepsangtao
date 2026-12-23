@@ -46,6 +46,16 @@ Ngoài ra, một sinh viên ĐH Sư phạm Kỹ thuật TP.HCM đã phát hành 
 
 **Chưa tìm thấy** dự án Việt Nam nào đoạt giải với đúng ý "camera nhìn mặt, tay, dáng đi để đánh giá nguy cơ đột quỵ". Báo chí không đăng hết bài dự thi nên không thể khẳng định là chưa có.
 
+## Đọc kỹ: Fall and Stroke Warning System (Phạm Quốc Cường, ĐH Sư phạm Kỹ thuật TP.HCM)
+
+> Ngọc gửi [trang dự án](https://quoccuong66.github.io/Project-monitoring-model/) ngày 2026-12-23. Phần này dựa trên việc đọc [mã nguồn](https://github.com/QuocCuong66/Project-monitoring-model) bản 0.3.8, **chưa cài chạy thử với camera**.
+
+- **Là gì:** phần mềm miễn phí, giấy phép MIT, chạy trên máy tính Windows với webcam hoặc camera IP. Có bộ cài, bảng điều khiển, báo qua Telegram kèm ảnh và clip.
+- **"Đột quỵ" ở đây là:** loạng choạng, ôm đầu / ngực, co giật, đổ gục khi đang ngồi, chỉ cử động một bên người khi nằm. **Không nhìn méo mặt, không nghe giọng nói, không kiểm tra giơ tay, không so với những ngày trước, không dự báo nguy cơ.** Đây là luật đặt ngưỡng bằng tay (`src/temporal/stroke_signs.py`).
+- **Khoảng trống:** mặc định, người chủ động nằm xuống được coi là an toàn, nên yếu nửa người khi nằm ngủ sẽ không được báo.
+- **Độ chính xác:** README ghi nhận đúng 99% cú ngã trên bộ NTU. Nhưng [ghi chép huấn luyện của chính tác giả](https://github.com/QuocCuong66/Project-monitoring-model/blob/main/docs/training-diverse-v2.md) cho thấy trên 3 nguồn video mới, mô hình chỉ nhận đúng trung bình khoảng 32% đoạn ngã (26/67 đoạn). Đây là số của riêng mô hình theo từng đoạn ngắn, chưa tính các lớp luật phía sau, nên không phải tỉ lệ báo động của cả phần mềm. Tác giả cũng nói rõ không có dữ liệu video đột quỵ thật và chưa thử lâm sàng.
+- **Ý nghĩa với Ngọc:** bản báo ngã cơ bản đã có người cho không, nên không bán được chỉ bằng "camera AI báo ngã". Có thể dùng nó làm nền để thử nhanh hoặc rủ tác giả hợp tác. Trước khi dùng thương mại phải kiểm tra giấy phép của dữ liệu huấn luyện (NTU RGB+D...), vì giấy phép MIT của mã nguồn không bao trùm phần đó.
+
 ## Nghiên cứu: làm được tới đâu
 
 - **Dự báo trước (bài toán C), kết quả mạnh nhất:** KAIST và Bệnh viện Anam (Hàn Quốc), npj Digital Medicine 6/2026, 1.224 người già sống một mình. AI phân biệt giai đoạn 4 tuần trước chẩn đoán bệnh mạch máu não với 12 tuần trước, đúng [96,5%](https://www.eurekalert.org/news-releases/1135639). Họ dùng [cảm biến chuyển động, cửa, nhiệt độ](https://hlth.com/insights/news/korea-university-anam-hospital-kaist-and-sungkyunkwan-university-study-demonstrates-ai-based-smart-home-monitoring-for-early-stroke-detection), không thấy nhắc tới camera. Đây là phân tích dữ liệu cũ, tác giả nói chưa dự đoán được thời điểm phát bệnh.
